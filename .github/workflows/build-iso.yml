@@ -1,0 +1,31 @@
+
+name: Build KuplinovPlayOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc-multilib grub-pc-bin grub-common xorriso
+
+      - name: Build ISO
+        run: |
+          make clean
+          make iso
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuplinovPlayOS-ISO
+          path: build/KuplinovPlayOS.iso
